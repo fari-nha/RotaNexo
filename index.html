@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cidade em Foco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <div class="brand-row">
+          <img class="brand-logo" src="Logo.png" alt="Logo RotaNexo">
+          <h1>RotaNexo</h1>
+        </div>
+        <p class="hero-copy">Sua rota do dia a dia</p>
+      </div>
+      <div class="hero-card">
+        <span class="hero-badge">Offline</span>
+        <p>Os dados ficam salvos no navegador, entao voce ja pode comecar a usar mesmo sem integracao externa.</p>
+      </div>
+    </header>
+
+    <nav class="top-nav" aria-label="Secoes principais">
+      <button class="nav-btn active" data-section="studies">Estudos</button>
+      <button class="nav-btn" data-section="transport">Transportes</button>
+    </nav>
+
+    <main>
+      <section id="studies" class="app-section active">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Organizacao academica</p>
+            <h2>Estudos</h2>
+          </div>
+          <div class="overview-grid">
+            <article class="mini-stat">
+              <span id="subjectCount">0</span>
+              <small>Materias</small>
+            </article>
+            <article class="mini-stat">
+              <span id="taskPendingCount">0</span>
+              <small>Pendencias</small>
+            </article>
+            <article class="mini-stat">
+              <span id="studyHours">0h</span>
+              <small>Tempo estudado</small>
+            </article>
+          </div>
+        </div>
+
+        <div class="sub-nav" aria-label="Ferramentas de estudo">
+          <button class="sub-nav-btn active" data-study-tab="planning">Planejamento</button>
+          <button class="sub-nav-btn" data-study-tab="routine">Rotina</button>
+          <button class="sub-nav-btn" data-study-tab="notes">Anotacoes e avancos</button>
+        </div>
+
+        <div id="planning" class="study-tab active">
+          <div class="layout-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Materias</h3>
+                <p>Cadastre suas materias e escolha uma cor para cada uma.</p>
+              </div>
+              <form id="subjectForm" class="stack-form">
+                <label>Nome da materia<input type="text" name="name" placeholder="Ex.: Matematica" required></label>
+                <label>Cor da materia<input type="color" name="color" value="#0b8f7a"></label>
+                <button type="submit">Adicionar materia</button>
+              </form>
+              <div id="subjectList" class="chip-list empty-state-host"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Entregas e atividades</h3>
+                <p>Controle trabalhos, provas e tarefas pendentes.</p>
+              </div>
+              <form id="taskForm" class="stack-form">
+                <label>Titulo<input type="text" name="title" placeholder="Ex.: Trabalho de ciencias" required></label>
+                <label>Materia<select name="subjectId" id="taskSubjectSelect" required></select></label>
+                <label>Data de entrega<input type="date" name="dueDate" required></label>
+                <label>
+                  Tipo
+                  <select name="type">
+                    <option value="atividade">Atividade</option>
+                    <option value="trabalho">Trabalho</option>
+                    <option value="prova">Prova</option>
+                  </select>
+                </label>
+                <button type="submit">Registrar entrega</button>
+              </form>
+              <div id="taskList" class="card-list empty-state-host"></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="routine" class="study-tab">
+          <div class="layout-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Cronograma e agenda</h3>
+                <p>Monte sua rotina de estudos e compromissos importantes.</p>
+              </div>
+              <form id="scheduleForm" class="stack-form">
+                <label>Titulo do evento<input type="text" name="title" placeholder="Ex.: Revisao de historia" required></label>
+                <label>Materia<select name="subjectId" id="scheduleSubjectSelect" required></select></label>
+                <label>Data<input type="date" name="date" required></label>
+                <label>Horario<input type="time" name="time" required></label>
+                <button type="submit">Adicionar a agenda</button>
+              </form>
+              <div id="scheduleList" class="card-list empty-state-host"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Tempo de estudo</h3>
+                <p>Marque sessoes de estudo com cronometro.</p>
+              </div>
+              <form id="timerForm" class="stack-form">
+                <label>Materia da sessao<select name="subjectId" id="timerSubjectSelect" required></select></label>
+                <div class="timer-box">
+                  <strong id="timerDisplay">00:00:00</strong>
+                  <div class="timer-actions">
+                    <button type="button" id="startTimer">Iniciar</button>
+                    <button type="button" id="stopTimer" class="secondary">Parar e salvar</button>
+                    <button type="button" id="resetTimer" class="ghost">Resetar</button>
+                  </div>
+                </div>
+              </form>
+              <div id="sessionList" class="card-list compact-list empty-state-host"></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="notes" class="study-tab">
+          <div class="layout-grid">
+            <article class="panel wide">
+              <div class="panel-head">
+                <h3>Anotacoes</h3>
+                <p>Guarde resumos, lembretes e observacoes rapidas.</p>
+              </div>
+              <form id="noteForm" class="stack-form">
+                <label>Titulo<input type="text" name="title" placeholder="Ex.: Capitulo 3" required></label>
+                <label>Materia<select name="subjectId" id="noteSubjectSelect" required></select></label>
+                <label>Anotacao<textarea name="content" rows="5" placeholder="Escreva aqui..." required></textarea></label>
+                <button type="submit">Salvar anotacao</button>
+              </form>
+              <div id="noteList" class="note-grid empty-state-host"></div>
+            </article>
+
+            <article class="panel wide">
+              <div class="panel-head">
+                <h3>Graficos de avancao</h3>
+                <p>Uma visao rapida do seu progresso geral e das horas acumuladas.</p>
+              </div>
+              <div class="chart-grid">
+                <div class="chart-card">
+                  <h4>Atividades concluidas</h4>
+                  <canvas id="progressChart" width="420" height="220"></canvas>
+                </div>
+                <div class="chart-card">
+                  <h4>Tempo por materia</h4>
+                  <canvas id="studyChart" width="420" height="220"></canvas>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="transport" class="app-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mobilidade local</p>
+            <h2>Transportes</h2>
+            <p class="section-copy">Voce pode ir cadastrando as rotas conforme descobrir mais informacoes.</p>
+          </div>
+        </div>
+
+        <div class="transport-tabs">
+          <button class="tab-btn active" data-transport-tab="public">Publicos</button>
+          <button class="tab-btn" data-transport-tab="school">Escolares</button>
+        </div>
+
+        <div class="layout-grid single-focus">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Cadastro de transporte</h3>
+              <p>Preencha o que ja souber e ajuste depois.</p>
+            </div>
+            <form id="transportForm" class="stack-form">
+              <label>
+                Tipo
+                <select name="category">
+                  <option value="public">Transporte publico</option>
+                  <option value="school">Transporte escolar</option>
+                </select>
+              </label>
+              <label>Nome ou numero<input type="text" name="name" placeholder="Ex.: Linha 07 ou Escolar Azul" required></label>
+              <div class="stack-form">
+                <div class="inline-head">
+                  <label class="plain-label">Locais por onde passa</label>
+                  <button type="button" id="addRoutePoint" class="ghost small-btn">Adicionar lugar</button>
+                </div>
+                <div id="routePoints" class="route-points"></div>
+              </div>
+              <label>Observacoes<textarea name="notes" rows="3" placeholder="Horarios, pontos importantes, motorista, referencia..."></textarea></label>
+              <button type="submit">Salvar transporte</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3 id="transportListTitle">Transportes publicos</h3>
+              <p>Lista personalizavel para sua cidade.</p>
+            </div>
+            <div id="transportList" class="card-list empty-state-host"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="emptyStateTemplate">
+    <div class="empty-state">
+      <p>Nenhum item cadastrado ainda.</p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
